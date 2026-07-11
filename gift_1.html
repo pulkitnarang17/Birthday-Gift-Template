@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎉</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#000;
+    overflow-y:auto;
+    overflow-x:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ===== BACKGROUND BALLOONS ===== */
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+}
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    width:42px;
+    height:58px;
+    border-radius:50%;
+    opacity:0.8;
+    animation:floatUp linear infinite;
+    filter:drop-shadow(0 0 8px rgba(255,255,255,.4));
+}
+.balloon::after{
+    content:"";
+    position:absolute;
+    bottom:-20px;
+    left:50%;
+    width:2px;
+    height:20px;
+    background:#aaa;
+}
+@keyframes floatUp{
+    to{ transform:translateY(-120vh); }
+}
+
+/* ===== HEADER ===== */
+.header{
+    text-align:center;
+    padding:18px;
+    position:relative;
+}
+.header h1{
+    font-size:56px;
+    color:white;
+    text-shadow:
+        0 0 20px rgba(255,255,255,0.9),
+        0 0 40px rgba(255,180,200,0.7),
+        0 0 60px rgba(255,120,180,0.5);
+}
+
+/* ===== PHOTOS SECTION ===== */
+.photo-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+.photo-container img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    transition: transform 0.3s ease;
+}
+.photo-container img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== MESSAGE ===== */
+.message{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+}
+
+.message p{
+    max-width:900px;
+    text-align:center;
+    font-size:20px;
+    line-height:1.8;
+    color:white;
+    background:rgba(255,255,255,0.08);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(255,255,255,.25);
+}
+
+/* ===== SPARKLES ===== */
+.sparkle{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    pointer-events:none;
+    animation:sparkleFade .9s ease-out forwards;
+}
+@keyframes sparkleFade{
+    to{
+        transform:translate(var(--x), var(--y)) scale(0);
+        opacity:0;
+    }
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:18px;
+    color:rgba(255,150,180,0.9);
+    animation:heartFloat linear forwards;
+}
+@keyframes heartFloat{
+    to{
+        transform:translateY(-110vh) scale(1.4);
+        opacity:0;
+    }
+}
+
+/* ===== CONFETTI ===== */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:var(--color);
+    opacity:0.9;
+    animation:confettiFall 2s ease-out forwards;
+}
+@keyframes confettiFall{
+    to{
+        transform:translate(var(--x), 200vh) rotate(var(--r));
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="bg"></div>
+
+<div class="header">
+    <h1>PUT HEADING HERE</h1>
+</div>
+
+<div class="photo-container">
+    <img src="" alt="Memory 1">
+    <img src="" alt="Memory 2">
+    <img src="" alt="Memory 3">
+</div>
+
+<div class="message">
+    <p>
+        <strong style="font-size:24px; display:block; margin-bottom:20px;">
+            
+        </strong>
+
+
+        <br><br>
+
+        
+        <br><br>
+
+               <br></br>
+
+       
+        <span style="
+            display:block;
+            margin-top:30px;
+            font-size:22px;
+            font-weight:600;
+            text-shadow:0 0 15px rgba(255,120,160,0.9);
+        ">
+                   </span>
+    </p>
+</div>
+
+<script>
+/* ===== BALLOONS ===== */
+setInterval(()=>{
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background=`hsl(${Math.random()*360},80%,60%)`;
+    b.style.animationDuration=Math.random()*5+6+"s";
+    bg.appendChild(b);
+    setTimeout(()=>b.remove(),12000);
+},700);
+
+/* ===== CURSOR SPARKLES ===== */
+document.addEventListener("mousemove",(e)=>{
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=e.clientX+"px";
+    s.style.top=e.clientY+"px";
+    s.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    s.style.setProperty("--x",(Math.random()*30-15)+"px");
+    s.style.setProperty("--y",(Math.random()*30-15)+"px");
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),800);
+});
+
+/* ===== FLOATING HEARTS ===== */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="🤍";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=Math.random()*4+6+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+},1200);
+
+/* ===== CONFETTI BURST ===== */
+function makeConfetti(x,y){
+    for(let i=0;i<40;i++){
+        const c = document.createElement("div");
+        c.className="confetti";
+        c.style.left = x+"px";
+        c.style.top = y+"px";
+        c.style.setProperty('--x', (Math.random()*400-200)+"px");
+        c.style.setProperty('--r', Math.random()*720+"deg");
+        c.style.background = `hsl(${Math.random()*360},70%,60%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),2000);
+    }
+}
+document.addEventListener("click",(e)=> makeConfetti(e.clientX, e.clientY));
+
+</script>
+
+</body>
+</html>
